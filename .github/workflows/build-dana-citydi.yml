@@ -1,0 +1,99 @@
+
+name: Build Dana-Citydi Docker Image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check runner resources
+        run: |
+          free -h
+          df -h /
+          docker system df
+
+      - name: Extract customized frontend assets
+        run: |
+          mkdir -p custom-build
+
+          tar -xzf dana-citydi-custom-v1.tar.gz \
+              -C custom-build
+
+          ls -lah custom-build/static/
+
+      - name: Verify custom assets
+        run: |
+          test -s custom-build/static/custom.css
+          test -s custom-build/static/favicon.png
+          test -s custom-build/static/favicon.ico
+          test -s custom-build/static/favicon.svg
+          test -s custom-build/static/favicon-96x96.png
+          test -s custom-build/static/splash.png
+          test -s custom-build/static/splash-dark.png
+
+      - name: Pull official Open WebUI image
+        run: |
+          docker pull \
+            --platform linux/amd64 \
+            ghcr.io/open-webui/open-webui:v0.13.3
+
+      - name: Create Dockerfile
+        run: |
+          cat > custom-build/Dockerfile <<'EOF'
+          FROM ghcr.io/open-webui/open-webui:v0.13.3
+
+          COPY static/ /app/build/static/
+          EOF
+
+      - name: Build Dana-Citydi Docker image
+        run: |
+          docker build \
+            --platform linux/amd64 \
+            --pull=false \
+            -t dana-citydi:1.0.0 \
+            custom-build
+
+      - name: Verify Docker image
+        run: |
+          docker image inspect dana-citydi:1.0.0
+
+          docker run --rm \
+            --entrypoint sh \
+            dana-citydi:1.0.0 \
+            -c 'ls -lah /app/build/static/'
+
+      - name: Export Docker image
+        run: |
+          set -o pipefail
+
+          docker save dana-citydi:1.0.0 \
+            | gzip -1 > dana-citydi-v1.tar.gz
+
+          gzip -t dana-citydi-v1.tar.gz
+
+          sha256sum dana-citydi-v1.tar.gz \
+            > dana-citydi-v1.sha256
+
+          ls -lh dana-citydi-v1.tar.gz
+
+      - name: Upload final Docker image
+        uses: actions/upload-artifact@v4
+        with:
+          name: dana-citydi-docker-v1
+          path: |
+            dana-citydi-v1.tar.gz
+            dana-citydi-v1.sha256
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
