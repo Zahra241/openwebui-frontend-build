@@ -27,6 +27,17 @@ jobs:
         working-directory: open-webui
         run: npm ci --force --no-audit --no-fund --onnxruntime-node-install-cuda=skip
 
+      - name: Check available memory
+        run: free -h
+
+      - name: Add swap space
+        run: |
+          sudo fallocate -l 4G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+          
       - name: Build frontend
         working-directory: open-webui
         run: npm run build
