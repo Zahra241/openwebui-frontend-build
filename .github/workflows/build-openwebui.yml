@@ -25,7 +25,7 @@ jobs:
 
       - name: Install frontend dependencies
         working-directory: open-webui
-        run: npm ci --force --no-audit --no-fund
+        run: npm ci --force --no-audit --no-fund --onnxruntime-node-install-cuda=skip
 
       - name: Build frontend
         working-directory: open-webui
