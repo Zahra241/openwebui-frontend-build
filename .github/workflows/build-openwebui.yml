@@ -25,30 +25,37 @@ jobs:
 
       - name: Install frontend dependencies
         working-directory: open-webui
-        run: npm ci --force --no-audit --no-fund --onnxruntime-node-install-cuda=skip
-
-      - name: Check available memory
-        run: free -h
-
-      
-      - name: Inspect runner memory and swap
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+          CYPRESS_INSTALL_BINARY: 0
         run: |
-          echo "===== MEMORY ====="
+          npm ci --force --no-audit --no-fund
+
+      - name: Check runner resources
+        run: |
+          free -h
+          swapon --show
+          df -h /
+
+      - name: Add additional swap
+        run: |
+          sudo fallocate -l 4G /swapfile-extra
+          sudo chmod 600 /swapfile-extra
+          sudo mkswap /swapfile-extra
+          sudo swapon /swapfile-extra
           free -h
 
-          echo "===== ACTIVE SWAP ====="
-          swapon --show
+      - name: Optimize build memory
+        working-directory: open-webui
+        run: |
+          sed -i 's/sourcemap: true/sourcemap: false/g' vite.config.ts
 
-          echo "===== SWAP FILE ====="
-          if [ -e /swapfile ]; then
-            ls -lh /swapfile
-          else
-            echo "/swapfile does not exist"
-          fi
+          npm pkg set 'scripts.build=npm run pyodide:fetch && node --max-old-space-size=6144 node_modules/vite/bin/vite.js build --minify false'
 
-          echo "===== DISK SPACE ====="
-          df -h /
-          
+          echo "===== BUILD CONFIG ====="
+          grep -A 4 'build: {' vite.config.ts
+          npm pkg get scripts.build
+
       - name: Build frontend
         working-directory: open-webui
         run: npm run build
@@ -56,8 +63,11 @@ jobs:
       - name: Verify build
         run: |
           test -d open-webui/build
+          test -f open-webui/build/index.html
           test -d open-webui/build/static
-          test -f open-webui/build/static/pyodide/pyodide-lock.json
+          test -f open-webui/build/pyodide/pyodide-lock.json
+
+          du -sh open-webui/build
 
       - name: Package frontend
         run: |
@@ -71,3 +81,11 @@ jobs:
           path: openwebui-frontend-v0.13.3.tar.gz
           if-no-files-found: error
           retention-days: 7
+
+      - name: Final resource report
+        if: always()
+        run: |
+          free -h
+          swapon --show
+          df -h /
+          sudo dmesg | grep -Ei 'oom|out of memory|killed process' | tail -20 || true
