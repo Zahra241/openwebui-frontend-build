@@ -1,0 +1,51 @@
+
+name: Build Open WebUI v0.13.3 Frontend
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Download official Open WebUI source
+        run: |
+          git clone --depth 1 --branch v0.13.3 \
+            https://github.com/open-webui/open-webui.git open-webui
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install frontend dependencies
+        working-directory: open-webui
+        run: npm ci --force --no-audit --no-fund
+
+      - name: Build frontend
+        working-directory: open-webui
+        run: npm run build
+
+      - name: Verify build
+        run: |
+          test -d open-webui/build
+          test -d open-webui/build/static
+          test -f open-webui/build/static/pyodide/pyodide-lock.json
+
+      - name: Package frontend
+        run: |
+          tar -czf openwebui-frontend-v0.13.3.tar.gz \
+            -C open-webui build
+
+      - name: Upload frontend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openwebui-frontend-v0.13.3
+          path: openwebui-frontend-v0.13.3.tar.gz
+          if-no-files-found: error
+          retention-days: 7
