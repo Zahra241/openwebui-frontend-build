@@ -30,13 +30,24 @@ jobs:
       - name: Check available memory
         run: free -h
 
-      - name: Add swap space
+      
+      - name: Inspect runner memory and swap
         run: |
-          sudo fallocate -l 4G /swapfile
-          sudo chmod 600 /swapfile
-          sudo mkswap /swapfile
-          sudo swapon /swapfile
+          echo "===== MEMORY ====="
           free -h
+
+          echo "===== ACTIVE SWAP ====="
+          swapon --show
+
+          echo "===== SWAP FILE ====="
+          if [ -e /swapfile ]; then
+            ls -lh /swapfile
+          else
+            echo "/swapfile does not exist"
+          fi
+
+          echo "===== DISK SPACE ====="
+          df -h /
           
       - name: Build frontend
         working-directory: open-webui
