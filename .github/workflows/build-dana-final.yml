@@ -1,0 +1,132 @@
+name: Build Dana-Citydi Final Docker Image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare final assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p final-build
+
+          tar -xzf dana-citydi-custom-v1.tar.gz \
+            -C final-build
+
+          test -s custom.css
+
+          cp custom.css final-build/static/custom.css
+
+          ls -lh final-build/static/
+
+      - name: Pull base image
+        run: |
+          docker pull --platform linux/amd64 \
+            ghcr.io/open-webui/open-webui:v0.13.3
+
+      - name: Extract backend file
+        run: |
+          CID=$(docker create \
+            ghcr.io/open-webui/open-webui:v0.13.3)
+
+          docker cp \
+            "$CID":/app/backend/open_webui/env.py \
+            final-build/env.py
+
+          docker rm -v "$CID"
+
+      - name: Configure Dana-Citydi branding
+        shell: bash
+        run: |
+          python3 <<'PY'
+          from pathlib import Path
+
+          path = Path("final-build/env.py")
+          content = path.read_text(encoding="utf-8")
+
+          old = (
+              "WEBUI_NAME = os.getenv('WEBUI_NAME', 'Open WebUI')\n"
+              "if WEBUI_NAME != 'Open WebUI':\n"
+              "    WEBUI_NAME += ' (Open WebUI)'"
+          )
+
+          new = (
+              "WEBUI_NAME = os.getenv('WEBUI_NAME', 'Dana-Citydi')"
+          )
+
+          if content.count(old) != 1:
+              raise RuntimeError("Expected branding block not found")
+
+          content = content.replace(old, new, 1)
+
+          compile(content, str(path), "exec")
+
+          path.write_text(content, encoding="utf-8")
+
+          print("Dana-Citydi branding configured")
+          PY
+
+      - name: Create Dockerfile
+        run: |
+          cat > final-build/Dockerfile <<'EOF'
+          FROM ghcr.io/open-webui/open-webui:v0.13.3
+
+          ENV WEBUI_NAME="Dana-Citydi"
+
+          COPY static/ /app/build/static/
+
+          COPY env.py /app/backend/open_webui/env.py
+          EOF
+
+      - name: Build final Docker image
+        run: |
+          docker build \
+            --platform linux/amd64 \
+            -t dana-citydi:2.0.0 \
+            final-build
+
+          docker images dana-citydi
+
+      - name: Verify final image
+        run: |
+          docker run --rm \
+            --entrypoint sh \
+            dana-citydi:2.0.0 \
+            -c "grep -n 'WEBUI_NAME =' /app/backend/open_webui/env.py && \
+                ls -lh /app/build/static/custom.css"
+
+      - name: Export final Docker image
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p release
+
+          docker save dana-citydi:2.0.0 \
+            | gzip -1 > release/dana-citydi-v2.0.0.tar.gz
+
+          cd release
+
+          sha256sum dana-citydi-v2.0.0.tar.gz \
+            > dana-citydi-v2.0.0.sha256
+
+          ls -lh
+
+      - name: Upload final Docker image
+        uses: actions/upload-artifact@v4
+        with:
+          name: dana-citydi-final-v2
+          path: release/
+          retention-days: 7
+          compression-level: 0
