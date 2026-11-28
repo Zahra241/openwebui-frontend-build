@@ -1,0 +1,1482 @@
+   Custom Splash Screen Logo
+   ========================================== */
+#splash-screen #logo {
+    height: 10rem !important;
+    width: auto !important;
+    max-width: 80vw !important;
+    object-fit: contain !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+/* =========================================
+   Dana-Citydi - Login Page Logo
+   ========================================= */
+/* Remove the small logo from the login page */
+#auth-page img#logo {
+    display: none !important;
+}
+/* Display the full logo above the login form */
+#auth-page #auth-login-card::before {
+    content: "";
+    display: block;
+    width: min(280px, 75vw);
+    height: 120px;
+    margin: 0 auto 24px auto;
+    background-image: url("/static/splash.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+/* Full logo for Dark Mode */
+html.dark #auth-page #auth-login-card::before {
+    background-image: url("/static/splash-dark.png");
+}
+/* Responsive logo for mobile devices */
+@media (max-width: 640px) {
+    #auth-page #auth-login-card::before {
+        width: min(220px, 70vw);
+        height: 95px;
+        margin-bottom: 20px;
+    }
+}
+/* =========================================
+   Dana-Citydi - Auth Page Professional UI
+   ========================================= */
+
+/* ---------- Page background ---------- */
+
+html.light #auth-page {
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(235, 15, 26, 0.08) 0%,
+            rgba(235, 15, 26, 0.03) 22%,
+            rgba(255, 255, 255, 0.94) 52%,
+            #f5f3f3 100%
+        ) !important;
+}
+
+html.dark #auth-page {
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(120, 10, 28, 0.34) 0%,
+            rgba(78, 8, 20, 0.22) 22%,
+            rgba(18, 10, 12, 0.96) 55%,
+            #040404 100%
+        ) !important;
+}
+
+/* ---------- Login card / form container ---------- */
+
+#auth-page #auth-login-card {
+    width: min(680px, 92vw);
+    margin: 0 auto;
+    padding: 26px 30px 32px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(235, 15, 26, 0.10);
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.08),
+        0 4px 14px rgba(235, 15, 26, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+html.dark #auth-page #auth-login-card {
+    background: rgba(15, 15, 16, 0.56);
+    border: 1px solid rgba(235, 15, 26, 0.16);
+    box-shadow:
+        0 22px 56px rgba(0, 0, 0, 0.42),
+        0 6px 18px rgba(235, 15, 26, 0.08);
+}
+
+/* ---------- Title spacing ---------- */
+
+#auth-page #auth-login-card h1,
+#auth-page #auth-login-card h2,
+#auth-page #auth-login-card .text-3xl,
+#auth-page #auth-login-card .text-2xl {
+    margin-top: 6px !important;
+    margin-bottom: 24px !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+}
+
+/* ---------- Labels ---------- */
+
+#auth-page label {
+    font-weight: 600 !important;
+    letter-spacing: 0.01em;
+    margin-bottom: 8px !important;
+}
+
+/* ---------- Inputs ---------- */
+
+#auth-page input[type="text"],
+#auth-page input[type="email"],
+#auth-page input[type="password"] {
+    height: 54px !important;
+    border-radius: 16px !important;
+    border: 1px solid rgba(90, 90, 90, 0.16) !important;
+    background: rgba(255, 255, 255, 0.88) !important;
+    padding: 0 16px !important;
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.28),
+        0 1px 2px rgba(0, 0, 0, 0.04);
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+html.dark #auth-page input[type="text"],
+html.dark #auth-page input[type="email"],
+html.dark #auth-page input[type="password"] {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    color: #f5f5f5 !important;
+}
+
+#auth-page input::placeholder {
+    color: rgba(110, 110, 110, 0.9) !important;
+}
+
+html.dark #auth-page input::placeholder {
+    color: rgba(230, 230, 230, 0.52) !important;
+}
+
+#auth-page input:focus {
+    outline: none !important;
+    border-color: rgba(235, 15, 26, 0.62) !important;
+    box-shadow: 0 0 0 4px rgba(235, 15, 26, 0.12) !important;
+    transform: translateY(-1px);
+}
+
+/* ---------- Autofill fix ---------- */
+
+#auth-page input:-webkit-autofill,
+#auth-page input:-webkit-autofill:hover,
+#auth-page input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #111827 !important;
+    box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.92) inset !important;
+    transition: background-color 9999s ease-out 0s;
+}
+
+html.dark #auth-page input:-webkit-autofill,
+html.dark #auth-page input:-webkit-autofill:hover,
+html.dark #auth-page input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f5f5f5 !important;
+    box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.08) inset !important;
+}
+
+/* ---------- Password eye icon ---------- */
+
+#auth-page svg {
+    color: rgba(235, 15, 26, 0.92);
+}
+
+/* ---------- Submit button ---------- */
+
+#auth-login-card button[type="submit"] {
+    height: 56px !important;
+    border-radius: 18px !important;
+    border: 1px solid #c90d16 !important;
+    background: linear-gradient(135deg, #eb0f1a 0%, #c90d16 100%) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 12px 30px rgba(235, 15, 26, 0.22) !important;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+#auth-login-card button[type="submit"]:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 34px rgba(235, 15, 26, 0.28) !important;
+    background: linear-gradient(135deg, #f21521 0%, #b70c15 100%) !important;
+}
+
+#auth-login-card button[type="submit"]:focus-visible {
+    outline: none !important;
+    box-shadow:
+        0 0 0 4px rgba(235, 15, 26, 0.16),
+        0 12px 30px rgba(235, 15, 26, 0.22) !important;
+}
+
+#auth-login-card button[type="submit"]:disabled,
+#auth-login-card button[type="submit"][aria-disabled="true"] {
+    opacity: 0.65 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+/* ---------- Small screen ---------- */
+
+@media (max-width: 640px) {
+    #auth-page #auth-login-card {
+        width: min(94vw, 94vw);
+        padding: 22px 18px 24px;
+        border-radius: 22px;
+    }
+}
+/* =========================================
+   Dana-Citydi - Home Page Visual Refinement
+   ========================================= */
+
+/* ---------- Main page background tone ---------- */
+
+/* Light mode: soft warm red tint */
+html.light main {
+    position: relative;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 251, 251, 0.78) 0%,
+            rgba(249, 244, 245, 0.70) 100%
+        ) !important;
+}
+
+/* Dark mode: soft burgundy tint */
+html.dark main {
+    position: relative;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(18, 12, 13, 0.72) 0%,
+            rgba(10, 10, 11, 0.78) 100%
+        ) !important;
+}
+
+/* ---------- Background image overlay tuning ---------- */
+/* This adds a soft color wash without destroying the image */
+
+html.light main::before,
+html.dark main::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+html.light main::before {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(235, 15, 26, 0.07) 0%,
+            rgba(235, 15, 26, 0.035) 22%,
+            rgba(255, 255, 255, 0.00) 58%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.08) 0%,
+            rgba(255, 255, 255, 0.04) 100%
+        );
+}
+
+html.dark main::before {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(140, 20, 35, 0.20) 0%,
+            rgba(110, 10, 25, 0.12) 22%,
+            rgba(0, 0, 0, 0.00) 58%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(20, 8, 10, 0.18) 0%,
+            rgba(0, 0, 0, 0.18) 100%
+        );
+}
+
+/* Keep real content above overlay */
+html.light main > *,
+html.dark main > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Hero title and texts ---------- */
+
+/* Main greeting title */
+html.light main h1,
+html.light main h2,
+html.light main .text-4xl,
+html.light main .text-3xl {
+    color: #1f2937 !important;
+}
+
+html.dark main h1,
+html.dark main h2,
+html.dark main .text-4xl,
+html.dark main .text-3xl {
+    color: #f8fafc !important;
+}
+
+/* Secondary texts / suggestions */
+html.light main p,
+html.light main span,
+html.light main .text-gray-500,
+html.light main .text-gray-600,
+html.light main .text-gray-700 {
+    color: #4b5563 !important;
+}
+
+html.dark main p,
+html.dark main span,
+html.dark main .text-gray-400,
+html.dark main .text-gray-500,
+html.dark main .text-gray-600 {
+    color: #d1d5db !important;
+}
+
+/* ---------- Chat input / center panel ---------- */
+
+html.light #message-input-container,
+html.light .backdrop-blur-xl,
+html.light .rounded-3xl {
+    background: rgba(255, 255, 255, 0.72) !important;
+    border: 1px solid rgba(235, 15, 26, 0.10) !important;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.06),
+        0 2px 10px rgba(235, 15, 26, 0.04) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+html.dark #message-input-container,
+html.dark .backdrop-blur-xl,
+html.dark .rounded-3xl {
+    background: rgba(20, 20, 22, 0.56) !important;
+    border: 1px solid rgba(235, 15, 26, 0.12) !important;
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.28),
+        0 2px 12px rgba(235, 15, 26, 0.06) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Placeholder text */
+html.light textarea::placeholder,
+html.light input::placeholder {
+    color: #6b7280 !important;
+}
+
+html.dark textarea::placeholder,
+html.dark input::placeholder {
+    color: #cbd5e1 !important;
+}
+
+/* Actual typed text */
+html.light textarea,
+html.light input,
+html.light main textarea,
+html.light main input {
+    color: #1f2937 !important;
+}
+
+html.dark textarea,
+html.dark input,
+html.dark main textarea,
+html.dark main input {
+    color: #f8fafc !important;
+}
+
+/* ---------- Sidebar refinement ---------- */
+
+html.light #sidebar {
+    background: rgba(246, 242, 243, 0.90) !important;
+    border-right: 1px solid rgba(235, 15, 26, 0.08);
+}
+
+html.dark #sidebar {
+    background: rgba(8, 8, 9, 0.92) !important;
+    border-right: 1px solid rgba(235, 15, 26, 0.10);
+}
+
+/* Sidebar text readability */
+html.light #sidebar,
+html.light #sidebar span,
+html.light #sidebar a,
+html.light #sidebar button {
+    color: #2f3743 !important;
+}
+
+html.dark #sidebar,
+html.dark #sidebar span,
+html.dark #sidebar a,
+html.dark #sidebar button {
+    color: #f3f4f6 !important;
+}
+
+/* ---------- Suggested prompt texts ---------- */
+
+html.light main .line-clamp-1,
+html.light main .line-clamp-2 {
+    color: #374151 !important;
+}
+
+html.dark main .line-clamp-1,
+html.dark main .line-clamp-2 {
+    color: #e5e7eb !important;
+}
+/* =========================================
+   Dana-Citydi - Stronger Visual Tuning
+   ========================================= */
+
+/* ---------- Stronger page tint ---------- */
+
+html.light main {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 248, 248, 0.86) 0%,
+            rgba(248, 240, 242, 0.80) 100%
+        ) !important;
+}
+
+html.dark main {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(28, 12, 16, 0.82) 0%,
+            rgba(12, 10, 11, 0.84) 100%
+        ) !important;
+}
+
+/* ---------- Stronger red overlay ---------- */
+
+html.light main::before {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(235, 15, 26, 0.12) 0%,
+            rgba(235, 15, 26, 0.07) 24%,
+            rgba(255, 255, 255, 0.00) 60%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.05) 0%,
+            rgba(255, 245, 246, 0.06) 100%
+        ) !important;
+}
+
+html.dark main::before {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(170, 24, 42, 0.28) 0%,
+            rgba(120, 15, 30, 0.18) 24%,
+            rgba(0, 0, 0, 0.00) 60%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(45, 10, 16, 0.18) 0%,
+            rgba(0, 0, 0, 0.22) 100%
+        ) !important;
+}
+
+/* ---------- Stronger main title ---------- */
+
+html.light main h1,
+html.light main h2,
+html.light main .text-4xl,
+html.light main .text-3xl {
+    color: #111827 !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.45);
+}
+
+html.dark main h1,
+html.dark main h2,
+html.dark main .text-4xl,
+html.dark main .text-3xl {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 10px rgba(0,0,0,0.35);
+}
+
+/* ---------- Stronger normal text ---------- */
+
+html.light main p,
+html.light main span,
+html.light main .text-gray-500,
+html.light main .text-gray-600,
+html.light main .text-gray-700,
+html.light main .text-sm,
+html.light main .text-base {
+    color: #374151 !important;
+    font-weight: 500 !important;
+}
+
+html.dark main p,
+html.dark main span,
+html.dark main .text-gray-400,
+html.dark main .text-gray-500,
+html.dark main .text-gray-600,
+html.dark main .text-sm,
+html.dark main .text-base {
+    color: #e5e7eb !important;
+    font-weight: 500 !important;
+}
+
+/* ---------- Suggested items stronger ---------- */
+
+html.light main .line-clamp-1,
+html.light main .line-clamp-2 {
+    color: #1f2937 !important;
+    font-weight: 550 !important;
+}
+
+html.dark main .line-clamp-1,
+html.dark main .line-clamp-2 {
+    color: #f3f4f6 !important;
+    font-weight: 550 !important;
+}
+
+/* ---------- Input panel a bit stronger ---------- */
+
+html.light #message-input-container,
+html.light .backdrop-blur-xl,
+html.light .rounded-3xl {
+    background: rgba(255, 255, 255, 0.78) !important;
+    border: 1px solid rgba(235, 15, 26, 0.15) !important;
+    box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.08),
+        0 2px 14px rgba(235, 15, 26, 0.07) !important;
+}
+
+html.dark #message-input-container,
+html.dark .backdrop-blur-xl,
+html.dark .rounded-3xl {
+    background: rgba(24, 22, 24, 0.64) !important;
+    border: 1px solid rgba(235, 15, 26, 0.16) !important;
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.30),
+        0 2px 14px rgba(235, 15, 26, 0.10) !important;
+}
+
+/* ---------- Sidebar text clearer ---------- */
+
+html.light #sidebar,
+html.light #sidebar span,
+html.light #sidebar a,
+html.light #sidebar button {
+    color: #1f2937 !important;
+    font-weight: 500 !important;
+}
+
+html.dark #sidebar,
+html.dark #sidebar span,
+html.dark #sidebar a,
+html.dark #sidebar button {
+    color: #f9fafb !important;
+    font-weight: 500 !important;
+}
+/* =========================================
+   Dana-Citydi - Final Red Theme Tuning
+   ========================================= */
+
+/* ---------- Stronger page tint ---------- */
+
+html.light main {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 248, 248, 0.78) 0%,
+            rgba(249, 240, 242, 0.74) 100%
+        ) !important;
+}
+
+html.dark main {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(26, 12, 14, 0.80) 0%,
+            rgba(12, 10, 11, 0.84) 100%
+        ) !important;
+}
+
+/* ---------- Stronger red overlay on page ---------- */
+
+html.light main::before {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(235, 15, 26, 0.16) 0%,
+            rgba(235, 15, 26, 0.10) 24%,
+            rgba(255, 255, 255, 0.00) 62%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255, 250, 250, 0.04) 0%,
+            rgba(255, 243, 244, 0.08) 100%
+        ) !important;
+}
+
+html.dark main::before {
+    background:
+        radial-gradient(
+            circle at top center,
+            rgba(170, 24, 42, 0.34) 0%,
+            rgba(125, 16, 30, 0.22) 24%,
+            rgba(0, 0, 0, 0.00) 62%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(60, 10, 18, 0.18) 0%,
+            rgba(0, 0, 0, 0.22) 100%
+        ) !important;
+}
+
+/* ---------- Show background image more clearly ---------- */
+
+html.light main > *,
+html.dark main > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* ---------- Chat box / center panel ---------- */
+
+html.light #message-input-container,
+html.light .backdrop-blur-xl,
+html.light .rounded-3xl {
+    background: rgba(255, 255, 255, 0.74) !important;
+    border: 1px solid rgba(235, 15, 26, 0.18) !important;
+    box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.08),
+        0 2px 12px rgba(235, 15, 26, 0.08) !important;
+}
+
+html.dark #message-input-container,
+html.dark .backdrop-blur-xl,
+html.dark .rounded-3xl {
+    background: rgba(24, 22, 24, 0.60) !important;
+    border: 1px solid rgba(235, 15, 26, 0.18) !important;
+    box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.32),
+        0 2px 14px rgba(235, 15, 26, 0.12) !important;
+}
+
+/* ---------- Stronger text visibility ---------- */
+
+html.light main h1,
+html.light main h2,
+html.light main .text-4xl,
+html.light main .text-3xl {
+    color: #142132 !important;
+    font-weight: 700 !important;
+}
+
+html.dark main h1,
+html.dark main h2,
+html.dark main .text-4xl,
+html.dark main .text-3xl {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+html.light main p,
+html.light main span,
+html.light main .text-gray-500,
+html.light main .text-gray-600,
+html.light main .text-gray-700,
+html.light main .text-sm,
+html.light main .text-base,
+html.light main .line-clamp-1,
+html.light main .line-clamp-2 {
+    color: #263445 !important;
+    font-weight: 550 !important;
+}
+
+html.dark main p,
+html.dark main span,
+html.dark main .text-gray-400,
+html.dark main .text-gray-500,
+html.dark main .text-gray-600,
+html.dark main .text-sm,
+html.dark main .text-base,
+html.dark main .line-clamp-1,
+html.dark main .line-clamp-2 {
+    color: #f1f5f9 !important;
+    font-weight: 550 !important;
+}
+
+/* ---------- Sidebar colors ---------- */
+
+/* Light mode sidebar: exact requested color */
+html.light #sidebar {
+    background: #8D2819 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Dark mode sidebar: near the same family, but darker and elegant */
+html.dark #sidebar {
+    background: #241214 !important;
+    border-right: 1px solid rgba(235, 15, 26, 0.14) !important;
+}
+
+/* Sidebar text/icons readability */
+html.light #sidebar,
+html.light #sidebar span,
+html.light #sidebar a,
+html.light #sidebar button,
+html.light #sidebar svg {
+    color: #fff6f4 !important;
+}
+
+html.dark #sidebar,
+html.dark #sidebar span,
+html.dark #sidebar a,
+html.dark #sidebar button,
+html.dark #sidebar svg {
+    color: #fff7f5 !important;
+}
+
+/* Hover items in sidebar */
+html.light #sidebar button:hover,
+html.light #sidebar a:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+html.dark #sidebar button:hover,
+html.dark #sidebar a:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* ---------- Prevent logo from disappearing ---------- */
+
+/* Make the top-left brand area a bit protected */
+#sidebar > div:first-child {
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.03) 100%
+    ) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Give logo a subtle shadow so it stays visible on red backgrounds */
+#sidebar img,
+#sidebar svg {
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.30));
+}
+
+/* ---------- Make the background's red line feel stronger ---------- */
+/* This does not redraw the line, but helps the image reds pop more */
+
+html.light main {
+    filter: saturate(1.06) contrast(1.01);
+}
+
+html.dark main {
+    filter: saturate(1.10) contrast(1.04);
+}
+
+/* =========================================
+   Dana-Citydi - Animated Loading Screen
+   ========================================= */
+
+/* Loading logo size and position */
+
+#splash-screen #logo {
+    position: absolute !important;
+
+    top: 50% !important;
+    left: 50% !important;
+
+    width: auto !important;
+    height: clamp(12rem, 30vw, 19rem) !important;
+
+    max-width: 85vw !important;
+    max-height: 60vh !important;
+
+    object-fit: contain !important;
+
+    transform: translate(-50%, -50%);
+
+    transform-origin: center center;
+
+    animation: dana-logo-breathe 2.4s
+               ease-in-out infinite !important;
+}
+
+/* Smooth breathing animation */
+
+@keyframes dana-logo-breathe {
+
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.94;
+        filter: drop-shadow(
+            0 0 0 rgba(235, 15, 26, 0)
+        );
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.06);
+        opacity: 1;
+        filter: drop-shadow(
+            0 0 12px rgba(235, 15, 26, 0.22)
+        );
+    }
+}
+
+/* Mobile devices */
+
+@media (max-width: 640px) {
+
+    #splash-screen #logo {
+        height: 12rem !important;
+        max-width: 80vw !important;
+        max-height: 45vh !important;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #splash-screen #logo {
+        animation: none !important;
+        transform: translate(-50%, -50%) !important;
+        opacity: 1 !important;
+    }
+}
+
+
+/* Loading screen - Light Mode */
+
+html.light #splash-screen {
+    background: radial-gradient(
+        ellipse at center,
+        #FFF1F0 0%,
+        #FFF9F8 45%,
+        #FFFFFF 100%
+    ) !important;
+}
+
+/* Loading screen - Dark Mode */
+
+html.dark #splash-screen {
+    background: radial-gradient(
+        ellipse at center,
+        #210C10 0%,
+        #13090B 45%,
+        #050505 100%
+    ) !important;
+}
+
+/* =========================================
+   Dana-Citydi - Unified Corporate Theme
+   ========================================= */
+
+/* ---------- Corporate colors ---------- */
+
+:root {
+    --dana-accent: #FF2C2C;
+    --dana-sidebar-light: #8D303B;
+    --dana-sidebar-dark: #381B24;
+}
+
+html.light {
+    --dana-sidebar-bg: var(--dana-sidebar-light);
+    --dana-text-primary: #20171B;
+    --dana-text-secondary: #403039;
+}
+
+html.dark {
+    --dana-sidebar-bg: var(--dana-sidebar-dark);
+    --dana-text-primary: #FFFFFF;
+    --dana-text-secondary: #EEE5E8;
+}
+
+
+/* =========================================
+   1. SIDEBAR
+   ========================================= */
+
+/* Solid background from top to bottom */
+
+html.light #sidebar,
+html.dark #sidebar {
+    background: var(--dana-sidebar-bg) !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+
+    border-right: 1px solid #FF2C2C !important;
+}
+
+/* Remove previous gradients */
+
+#sidebar > div:first-child {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Fix the white area behind the user profile */
+
+#sidebar .sidebar-bg-gradient-to-t,
+#sidebar .sidebar-bg-gradient-to-b {
+    display: none !important;
+    background: none !important;
+}
+
+/* Keep header and footer solid */
+
+html.light #sidebar .sidebar,
+html.dark #sidebar .sidebar {
+    background: var(--dana-sidebar-bg) !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    box-shadow: none !important;
+}
+
+
+/* ---------- Sidebar text ---------- */
+
+html.light #sidebar #sidebar-webui-name,
+html.dark #sidebar #sidebar-webui-name {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+html.light #sidebar :is(div, span, a, button, label):not([role="menu"] *),
+html.dark #sidebar :is(div, span, a, button, label):not([role="menu"] *) {
+    color: #FFFFFF !important;
+}
+
+/* Sidebar icons */
+
+html.light #sidebar svg:not([role="menu"] *),
+html.dark #sidebar svg:not([role="menu"] *) {
+    color: #FFFFFF !important;
+    filter: none !important;
+}
+
+/* Sidebar hover */
+
+html.light #sidebar button:hover,
+html.light #sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+html.dark #sidebar button:hover,
+html.dark #sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+/* Sidebar separator */
+
+#sidebar-resizer {
+    border-right-color: #FF2C2C !important;
+}
+
+
+/* =========================================
+   2. SIDEBAR LOGO
+   ========================================= */
+
+/* White background for the red company logo */
+
+html.light #sidebar img.sidebar-new-chat-icon,
+html.dark #sidebar img.sidebar-new-chat-icon {
+    background-color: #FFFFFF !important;
+
+    width: 28px !important;
+    height: 28px !important;
+
+    padding: 3px !important;
+
+    border-radius: 8px !important;
+    object-fit: contain !important;
+
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+
+    filter: none !important;
+}
+
+
+/* =========================================
+   3. MAIN APPLICATION BACKGROUND
+   ========================================= */
+
+/* Light Mode */
+
+html.light .app > div:has(> main.contents) {
+    background: radial-gradient(
+        ellipse at 65% 5%,
+        #F9D5DA 0%,
+        #FCE8EB 32%,
+        #FFF7F8 65%,
+        #FFFFFF 100%
+    ) !important;
+}
+
+/* Dark Mode */
+
+html.dark .app > div:has(> main.contents) {
+    background: radial-gradient(
+        ellipse at 65% 5%,
+        #381822 0%,
+        #261017 32%,
+        #171014 65%,
+        #121012 100%
+    ) !important;
+}
+
+
+/* =========================================
+   4. CHAT BACKGROUND IMAGE
+   ========================================= */
+
+#chat-container {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Keep the original background image */
+
+#chat-container > div > div[style*="background-image"] {
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Adjust the actual image overlay - Light */
+
+html.light #chat-container > div >
+div[style*="background-image"] +
+div.pointer-events-none {
+    background: linear-gradient(
+        180deg,
+        rgba(252, 224, 229, 0.94) 0%,
+        rgba(255, 246, 247, 0.80) 35%,
+        rgba(255, 246, 247, 0.64) 70%,
+        rgba(255, 249, 250, 0.86) 100%
+    ) !important;
+}
+
+/* Adjust the actual image overlay - Dark */
+
+html.dark #chat-container > div >
+div[style*="background-image"] +
+div.pointer-events-none {
+    background: linear-gradient(
+        180deg,
+        rgba(38, 16, 23, 0.94) 0%,
+        rgba(30, 17, 22, 0.83) 35%,
+        rgba(25, 15, 19, 0.68) 70%,
+        rgba(18, 16, 18, 0.88) 100%
+    ) !important;
+}
+
+
+/* =========================================
+   5. MESSAGE INPUT PANEL
+   ========================================= */
+
+html.light #message-input-container {
+    background: rgba(255, 255, 255, 0.94) !important;
+
+    border: 1.5px solid #FF2C2C !important;
+    border-radius: 24px !important;
+
+    box-shadow:
+        0 8px 26px rgba(0, 0, 0, 0.06),
+        0 2px 12px rgba(255, 44, 44, 0.10) !important;
+
+    backdrop-filter: blur(12px);
+}
+
+html.dark #message-input-container {
+    background: rgba(32, 26, 30, 0.94) !important;
+
+    border: 1.5px solid #FF2C2C !important;
+    border-radius: 24px !important;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.28),
+        0 2px 12px rgba(255, 44, 44, 0.10) !important;
+
+    backdrop-filter: blur(12px);
+}
+
+/* Input focus */
+
+#message-input-container:focus-within {
+    border-color: #FF2C2C !important;
+
+    box-shadow:
+        0 0 0 2px rgba(255, 44, 44, 0.15),
+        0 8px 24px rgba(255, 44, 44, 0.10) !important;
+}
+
+
+/* =========================================
+   6. TEXT READABILITY
+   ========================================= */
+
+#chat-pane {
+    color: var(--dana-text-primary);
+}
+
+#chat-pane :is(h1, h2, .text-3xl, .text-4xl) {
+    color: var(--dana-text-primary) !important;
+    font-weight: 650 !important;
+}
+
+#chat-pane :is(.line-clamp-1, .line-clamp-2) {
+    color: var(--dana-text-primary) !important;
+    font-weight: 550 !important;
+}
+
+#message-input-container textarea,
+#message-input-container [contenteditable="true"] {
+    color: var(--dana-text-primary) !important;
+}
+
+#message-input-container textarea::placeholder {
+    color: var(--dana-text-secondary) !important;
+    opacity: 1 !important;
+}
+
+#message-input-container .is-editor-empty::before,
+#message-input-container .is-empty::before {
+    color: var(--dana-text-secondary) !important;
+    opacity: 1 !important;
+}
+
+
+/* =========================================
+   7. CORPORATE ACCENT
+   ========================================= */
+
+#send-message-button:not(:disabled) {
+    background-color: #FF2C2C !important;
+    color: #FFFFFF !important;
+}
+
+#send-message-button:not(:disabled):hover {
+    background-color: #DB1C1C !important;
+}
+
+#chat-container button:focus-visible,
+#sidebar button:focus-visible {
+    outline: 2px solid #FF2C2C !important;
+    outline-offset: 2px;
+}
+/* =========================================
+   Dana-Citydi - Sidebar/Main final tuning
+   ========================================= */
+
+/* ---------- Color tuning ---------- */
+:root {
+    --dana-accent: #FF2C2C;
+
+    /* Light sidebar */
+    --dana-sidebar-light: #8D303B;
+
+    /* Dark sidebar: close to light, but calmer and slightly darker */
+    --dana-sidebar-dark: #6F2D36;
+}
+
+/* =========================================
+   1. Remove the double line between sidebar and main
+   ========================================= */
+
+#sidebar {
+    border-right: none !important;
+    box-shadow: none !important;
+}
+
+#sidebar-resizer {
+    border-right: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    width: 0 !important;
+    min-width: 0 !important;
+}
+
+/* اگر wrapper هم خط داده باشد */
+#sidebar + div,
+#sidebar + section,
+.app > div:has(> main.contents) {
+    border-left: none !important;
+    box-shadow: none !important;
+}
+
+/* =========================================
+   2. Sidebar colors
+   ========================================= */
+
+html.light #sidebar {
+    background: var(--dana-sidebar-light) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+html.dark #sidebar {
+    background: var(--dana-sidebar-dark) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+}
+
+/* پایین سایدبار سفید نشود */
+html.light #sidebar *,
+html.dark #sidebar * {
+    color: inherit;
+}
+
+html.light #sidebar :is(a, button, span, div, label),
+html.dark #sidebar :is(a, button, span, div, label) {
+    color: #ffffff !important;
+}
+
+/* hover داخل سایدبار */
+html.light #sidebar button:hover,
+html.light #sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html.dark #sidebar button:hover,
+html.dark #sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* =========================================
+   3. Right-side background
+   top = mode color
+   bottom = reddish tone
+   ========================================= */
+
+/* Light mode main area */
+html.light .app > div:has(> main.contents) {
+    background:
+        linear-gradient(
+            180deg,
+            #FFF9FA 0%,
+            #FFF5F6 38%,
+            #FCE4E7 70%,
+            #F4B7BE 100%
+        ) !important;
+}
+
+/* Dark mode main area */
+html.dark .app > div:has(> main.contents) {
+    background:
+        linear-gradient(
+            180deg,
+            #171417 0%,
+            #1E171B 36%,
+            #351820 72%,
+            #5B1F28 100%
+        ) !important;
+}
+
+/* =========================================
+   4. Make the red glow/overlay only for the main area
+   ========================================= */
+
+#chat-container {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Light overlay over background image */
+html.light #chat-container > div >
+div[style*="background-image"] +
+div.pointer-events-none {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 249, 250, 0.72) 0%,
+            rgba(255, 244, 245, 0.55) 42%,
+            rgba(249, 215, 221, 0.42) 72%,
+            rgba(244, 183, 190, 0.34) 100%
+        ) !important;
+}
+
+/* Dark overlay over background image */
+html.dark #chat-container > div >
+div[style*="background-image"] +
+div.pointer-events-none {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(22, 19, 22, 0.72) 0%,
+            rgba(30, 21, 26, 0.58) 42%,
+            rgba(55, 22, 30, 0.48) 72%,
+            rgba(91, 31, 40, 0.42) 100%
+        ) !important;
+}
+
+/* =========================================
+   5. Red borders / frames should use #FF2C2C
+   ========================================= */
+
+#message-input-container,
+input,
+textarea,
+select,
+.border,
+.border-gray-200,
+.border-gray-700 {
+    border-color: #FF2C2C !important;
+}
+
+/* search box / admin inputs */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+    border-color: #FF2C2C !important;
+    box-shadow: 0 0 0 2px rgba(255, 44, 44, 0.15) !important;
+}
+
+/* Optional: keep top tabs readable */
+html.light main.contents,
+html.light #chat-pane {
+    color: #1F2024 !important;
+}
+
+html.dark main.contents,
+html.dark #chat-pane {
+    color: #F3F3F5 !important;
+}
+/* =========================================
+   A) Shortcut badge beside "New Chat"
+   ========================================= */
+
+/* Badge مثل Ctrl+Shift+O */
+#sidebar kbd,
+#sidebar .shortcut,
+#sidebar [class*="shortcut"],
+#sidebar span[role="note"] {
+    background: rgba(141, 40, 25, 0.35) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+/* وقتی روی آیتم hover می‌روی */
+#sidebar button:hover kbd,
+#sidebar a:hover kbd,
+#sidebar button:hover .shortcut,
+#sidebar a:hover .shortcut {
+    background: rgba(141, 40, 25, 0.55) !important;
+    color: #ffffff !important;
+}
+
+/* اگر هنوز خاکستری بود، این هم پوشش می‌دهد */
+#sidebar .text-xs,
+#sidebar .text-\[10px\],
+#sidebar .text-\[11px\] {
+    color: #ffffff !important;
+}
+/* =========================================
+   B) Make right-side background fill the full page
+   ========================================= */
+
+html, body, #app {
+    min-height: 100vh !important;
+    height: 100% !important;
+}
+
+/* کل بخش راست */
+main.contents,
+#chat-container,
+#chat-container > div {
+    min-height: 100vh !important;
+    height: 100% !important;
+    position: relative !important;
+}
+
+/* لایه تصویر بک‌گراند */
+#chat-container > div > div[style*="background-image"] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100vh !important;
+    background-size: cover !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+    opacity: 1 !important;
+    z-index: 0 !important;
+}
+
+/* لایه هاله/overlay روی تصویر */
+#chat-container > div > div[style*="background-image"] + div.pointer-events-none {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100vh !important;
+    z-index: 1 !important;
+}
+
+/* محتوای اصلی روی بک‌گراند بماند */
+#chat-container > div > *:not(div[style*="background-image"]):not(.pointer-events-none) {
+    position: relative !important;
+    z-index: 2 !important;
+}
+/* =========================================
+   C) Overlay tuning for full-page background
+   ========================================= */
+
+html.light #chat-container > div > div[style*="background-image"] + div.pointer-events-none {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 248, 249, 0.48) 0%,
+            rgba(255, 244, 245, 0.34) 40%,
+            rgba(245, 214, 219, 0.28) 75%,
+            rgba(235, 180, 188, 0.24) 100%
+        ) !important;
+}
+
+html.dark #chat-container > div > div[style*="background-image"] + div.pointer-events-none {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(20, 18, 21, 0.55) 0%,
+            rgba(28, 20, 24, 0.42) 40%,
+            rgba(53, 22, 30, 0.34) 75%,
+            rgba(84, 28, 38, 0.28) 100%
+        ) !important;
+}
+/* =========================================
+   Dana-Citydi - Light Mode Shortcut Badge
+   ========================================= */
+
+/* Shortcut badges in sidebar */
+
+html.light #sidebar span.hover-reveal > span.rounded-full {
+    background: var(--dana-sidebar-light, #8D303B) !important;
+    background-image: none !important;
+
+    color: #FFFFFF !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.20) !important;
+    border-radius: 999px !important;
+
+    font-weight: 600 !important;
+    box-shadow: none !important;
+}
+
+/* Keep burgundy color when hovering */
+
+html.light #sidebar a:hover span.hover-reveal > span.rounded-full,
+html.light #sidebar button:hover span.hover-reveal > span.rounded-full {
+    background: var(--dana-sidebar-light, #8D303B) !important;
+    color: #FFFFFF !important;
+}
